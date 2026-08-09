@@ -89,8 +89,12 @@ export const Sidebar: React.FC = () => {
           <Building2 className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h1 className="font-bold text-lg text-white leading-tight">Mini ERP + CRM</h1>
-          <p className="text-xs text-slate-400 font-medium">Operations Portal</p>
+          <h1 className="font-bold text-lg text-white leading-tight">NexaFlow</h1>
+          <p className="text-xs text-slate-400 font-medium">
+            Mini Operations + CRM
+            <br />
+            Operations Portal
+          </p>
         </div>
       </div>
 

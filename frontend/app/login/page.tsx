@@ -51,7 +51,7 @@ export default function LoginPage() {
           </div>
         </div>
         <h2 className="text-center text-3xl font-extrabold tracking-tight text-white">
-          Mini ERP + CRM
+          NexaFlow
         </h2>
         <p className="mt-2 text-center text-sm text-slate-400 font-medium">
           Wholesale & Operations Management Portal
