@@ -16,16 +16,15 @@ const app: Application = express();
 
 // CORS setup
 const allowedOrigins = [
-  process.env.FRONTEND_URL || "http://localhost:3000",
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
-];
+  process.env.FRONTEND_URL,
+  'https://nexa-flow-erp-crm.vercel.app',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+].filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      console.log("CORS Origin:", origin);
-
       if (!origin) {
         return callback(null, true);
       }
@@ -34,12 +33,16 @@ app.use(
         return callback(null, true);
       }
 
-      console.log("CORS BLOCKED:", origin);
-      return callback(new Error(`CORS blocked: ${origin}`));
+      if (
+        origin.endsWith('.vercel.app') &&
+        origin.includes('nexa-flow-erp')
+      ) {
+        return callback(null, true);
+      }
+
+      return callback(new Error('CORS policy violation'));
     },
     credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
