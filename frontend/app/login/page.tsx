@@ -4,12 +4,12 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '../../lib/api';
 import { setAuthSession } from '../../lib/auth';
-import { Building2, KeyRound, Mail, Lock, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Building2, Mail, Lock, ArrowRight } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@example.com');
-  const [password, setPassword] = useState('Admin@123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,10 +33,7 @@ export default function LoginPage() {
     }
   };
 
-  const fillCredentials = (roleEmail: string, rolePass: string) => {
-    setEmail(roleEmail);
-    setPassword(rolePass);
-  };
+ 
 
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-slate-100 relative overflow-hidden">
@@ -121,46 +118,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Role Fill Buttons */}
-          <div className="mt-8 pt-6 border-t border-slate-800">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">
-              Quick Role Test Credentials
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => fillCredentials('admin@example.com', 'Admin@123')}
-                className="px-3 py-2 bg-slate-800 hover:bg-purple-900/40 text-purple-300 border border-purple-800/40 rounded-lg text-xs font-semibold transition text-left flex items-center space-x-1.5"
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Admin</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillCredentials('sales@example.com', 'Sales@123')}
-                className="px-3 py-2 bg-slate-800 hover:bg-blue-900/40 text-blue-300 border border-blue-800/40 rounded-lg text-xs font-semibold transition text-left flex items-center space-x-1.5"
-              >
-                <KeyRound className="w-3.5 h-3.5" />
-                <span>Sales</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillCredentials('warehouse@example.com', 'Warehouse@123')}
-                className="px-3 py-2 bg-slate-800 hover:bg-amber-900/40 text-amber-300 border border-amber-800/40 rounded-lg text-xs font-semibold transition text-left flex items-center space-x-1.5"
-              >
-                <Building2 className="w-3.5 h-3.5" />
-                <span>Warehouse</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillCredentials('accounts@example.com', 'Accounts@123')}
-                className="px-3 py-2 bg-slate-800 hover:bg-emerald-900/40 text-emerald-300 border border-emerald-800/40 rounded-lg text-xs font-semibold transition text-left flex items-center space-x-1.5"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                <span>Accounts</span>
-              </button>
-            </div>
-          </div>
+          
         </div>
       </div>
     </div>
