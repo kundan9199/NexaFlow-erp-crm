@@ -1,4 +1,6 @@
-# Mini ERP + CRM Operations Portal
+
+# NexaFlow
+Mini ERP + CRM Operations Portal
 
 A complete, production-quality Full Stack ERP and CRM Operations Portal designed for a wholesale/distribution company. The application manages customers, CRM follow-ups, products inventory, stock movements, and Sales Challans with role-based access control and atomic database transactions.
 
